@@ -98,6 +98,9 @@ interface AppPlatform {
 
     fun setIdleTimeout(v: IdleTimeout)
 
+    /** Autofill suggestion as a list below the field instead of in the keyboard (AF-12). */
+    fun setAutofillAsList(v: Boolean)
+
     /** When the master password is due again; null when the fingerprint is off or never stored. */
     fun passwordDueAt(): Instant?
 

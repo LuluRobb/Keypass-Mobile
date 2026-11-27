@@ -35,4 +35,13 @@ object KpmAutofill {
      */
     @Volatile
     var onSuggestionOffered: (() -> Unit)? = null
+
+    /**
+     * Optional switch for AF-12, asked on the main thread for every fill
+     * request. False means the suggestion goes out without the keyboard chip,
+     * so the system shows it as a list below the field. Not set or throwing
+     * counts as true. Must return quickly.
+     */
+    @Volatile
+    var showInKeyboard: (() -> Boolean)? = null
 }

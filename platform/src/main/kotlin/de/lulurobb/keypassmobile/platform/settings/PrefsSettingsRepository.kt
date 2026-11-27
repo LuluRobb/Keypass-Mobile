@@ -60,6 +60,7 @@ internal class PrefsSettingsRepository(private val prefs: SharedPreferences) : S
         private const val LAST_ENTRY = "unlock.lastPasswordEntry"
         private const val INTERVAL_AT_ENTRY = "unlock.intervalAtEntry"
         private const val IDLE = "lock.idleTimeout"
+        private const val AUTOFILL_AS_LIST = "autofill.asList"
         private const val SETUP_DONE = "setup.completed"
         private const val FINGERPRINT_EXPIRED = "unlock.fingerprintExpired"
 
@@ -78,6 +79,7 @@ internal class PrefsSettingsRepository(private val prefs: SharedPreferences) : S
                 fingerprintEnabled = p.getBoolean(FINGERPRINT, false),
                 passwordInterval = PasswordInterval.fromName(p.getString(INTERVAL, null)),
                 idleTimeout = IdleTimeout.fromName(p.getString(IDLE, null)),
+                autofillAsList = p.getBoolean(AUTOFILL_AS_LIST, false),
                 setupCompleted = p.getBoolean(SETUP_DONE, false),
                 fingerprintExpired = p.getBoolean(FINGERPRINT_EXPIRED, false),
                 lastPasswordEntry = if (p.contains(LAST_ENTRY)) Instant.ofEpochMilli(p.getLong(LAST_ENTRY, 0)) else null,
@@ -100,6 +102,7 @@ internal class PrefsSettingsRepository(private val prefs: SharedPreferences) : S
             e.putBoolean(FINGERPRINT, s.fingerprintEnabled)
             e.putString(INTERVAL, s.passwordInterval.name)
             e.putString(IDLE, s.idleTimeout.name)
+            e.putBoolean(AUTOFILL_AS_LIST, s.autofillAsList)
             e.putBoolean(SETUP_DONE, s.setupCompleted)
             e.putBoolean(FINGERPRINT_EXPIRED, s.fingerprintExpired)
             if (s.lastPasswordEntry == null) e.remove(LAST_ENTRY) else e.putLong(LAST_ENTRY, s.lastPasswordEntry.toEpochMilli())

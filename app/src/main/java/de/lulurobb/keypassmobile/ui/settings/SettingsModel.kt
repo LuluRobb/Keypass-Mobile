@@ -87,6 +87,12 @@ class SettingsModel(
         recompute()
     }
 
+    /** AF-12: the suggestion as a list below the field instead of in the keyboard. */
+    fun onAutofillAsListChange(on: Boolean) {
+        platform.setAutofillAsList(on)
+        recompute()
+    }
+
     fun onSyncNow() {
         scope.launch {
             val kind = sourceKindOf(platform.settings.value)
@@ -131,6 +137,7 @@ class SettingsModel(
             autofillSelected = autofillSelected,
             notificationsAllowed = notificationsAllowed,
             versionName = platform.versionName,
+            autofillAsList = settings.autofillAsList,
         )
     }
 }

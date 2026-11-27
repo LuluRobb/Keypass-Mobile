@@ -245,6 +245,9 @@
     <string name="settings_autofill">Autofill-Dienst</string>
     <string name="settings_autofill_on">KeyPass Mobile ist ausgewählt.</string>
     <string name="settings_autofill_off">Nicht ausgewählt. Ohne ihn erscheint kein Vorschlag in der Tastatur.</string>
+    <string name="settings_autofill_as_list">Vorschlag als Liste unter dem Feld</string>
+    <string name="settings_autofill_as_list_on">An. Der Vorschlag erscheint unter dem Feld, nicht in der Tastatur.</string>
+    <string name="settings_autofill_as_list_off">Aus. Der Vorschlag erscheint in der Tastatur.</string>
     <string name="settings_notifications">Benachrichtigung „Entsperrt“</string>
     <string name="settings_notifications_on">Erlaubt.</string>
     <string name="settings_notifications_off">Nicht erlaubt. Du siehst nicht, ob die App entsperrt ist.</string>

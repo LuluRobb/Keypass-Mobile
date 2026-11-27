@@ -99,7 +99,7 @@ Die App liest nur. Schreiben ist nicht vorgesehen.
 | ID | Anforderung | Prio |
 |----|-------------|------|
 | AF-01 | **Android Autofill-Dienst** (AutofillService): Die App ist als Autofill-Anbieter im System auswählbar und füllt Benutzername und Passwort in Browser und Apps ein. | MUSS |
-| AF-02 | Bei Anmeldefeldern zeigt der Dienst immer einen Vorschlag "KeyPass Mobile" ohne weiteren Zusatz, unabhängig davon, ob es passende Einträge gibt. Er erscheint oben in der Tastatur (Inline-Vorschläge, Android 11+), sonst als Liste unter dem Feld. | MUSS |
+| AF-02 | Bei Anmeldefeldern zeigt der Dienst immer einen Vorschlag "KeyPass Mobile" ohne weiteren Zusatz, unabhängig davon, ob es passende Einträge gibt. Er erscheint oben in der Tastatur (Inline-Vorschläge, Android 11+), sonst als Liste unter dem Feld. Mit der Einstellung aus AF-12 erscheint er immer als Liste. | MUSS |
 | AF-03 | Ein Tipp auf den Vorschlag öffnet die Eintragsliste (UI-01) im Vollbild. Oben steht, wohin ausgefüllt wird (AF-06, AF-07). Ist die Datenbank gesperrt, kommt zuerst das Entsperren. | MUSS |
 | AF-04 | Ein Tipp auf einen Eintrag trägt sofort Benutzername und Passwort ein und schließt das Fenster. Werte gehen erst nach der Auswahl an das System, nie vorab für mehrere Einträge. Auch bei genau einem passenden Eintrag erscheint immer die Liste, es wird nie automatisch ausgefüllt. | MUSS |
 | AF-05 | Passende Einträge stehen ganz oben. Im Browser nach der Domain der Seite: gleiche registrierbare Domain inkl. Subdomains, ermittelt über eine mitgelieferte Public-Suffix-Liste, ohne Netzwerkzugriff. In Apps nach dem App-Namen, abgeglichen mit Titel und URL der Einträge. In KeePassXC müssen keine Zuordnungen gepflegt werden. | MUSS |
@@ -109,6 +109,7 @@ Die App liest nur. Schreiben ist nicht vorgesehen.
 | AF-09 | **Zwischenablage als letzter Ausweg:** In der direkt geöffneten App (UI-02) lassen sich Benutzername und Passwort auf ausdrücklichen Klick kopieren. Der Inhalt wird als sensibel markiert. Die App löscht die Zwischenablage nicht selbst, weder nach einer Zeit noch beim Sperren (Entscheidung vom 06.11.2026, Abschnitt 13). Das reicht auch für Anmeldeseiten über reines HTTP (z. B. Router), auf denen Brave keinen Autofill-Dienst anfragt. | MUSS |
 | AF-10 | **Eigene Tastatur** (Input Method) als Plan B: Eintrag wählen, dann Benutzername und Passwort per Tastendruck eintippen. Wird MUSS, falls Autofill in Brave im Prototyp nicht zuverlässig funktioniert. | SOLL |
 | AF-11 | Der Dienst füllt nur sichtbare Felder. Versteckte Felder (z. B. ein noch verborgener zweiter Anmeldeschritt) bleiben leer. | MUSS |
+| AF-12 | **Vorschlag als Liste unter dem Feld:** Einstellung, Standard aus. Ist sie an, liefert der Dienst den Vorschlag "KeyPass Mobile" nicht mehr an die Tastatur, und Android zeigt ihn als Liste unter dem Feld. Gedacht für Tastaturen, die den Vorschlag nicht zuverlässig anzeigen (Samsung-Tastatur auf dem A55, Abschnitt 13). Alles Weitere (AF-03 bis AF-11) bleibt gleich. | SOLL |
 
 ## 6. Bedienung
 
@@ -116,7 +117,7 @@ Die App liest nur. Schreiben ist nicht vorgesehen.
 |----|-------------|------|
 | UI-01 | **Eine Ansicht für App und Autofill:** Liste aller Einträge mit Volltextsuche über Titel, Benutzername, URL, Notizen, Tags und Gruppe (nur im Arbeitsspeicher, kein gespeicherter Index). Die Liste ist nach Gruppen gegliedert: ein Abschnitt pro Gruppe mit dem Gruppenpfad als Überschrift (inkl. Untergruppen), darin A–Z, darüber Filter nach Hauptgruppe. Suchergebnisse erscheinen als eine Liste mit der Gruppe in jeder Zeile. Kein aufklappbarer Gruppenbaum, keine Sortierung nach zuletzt benutzt (die App speichert nichts über die Nutzung). Im Autofill stehen darüber die passenden Einträge (AF-05). | MUSS |
 | UI-02 | Direkt geöffnet: Ein Tipp auf einen Eintrag öffnet eine knappe Ansicht mit Icon, Titel, Adresse (URL), Gruppe, Benutzername, Notizen und den Buttons "Benutzername kopieren" und "Passwort kopieren" (AF-09). Das Passwort ist zunächst verdeckt und lässt sich mit einem Augen-Symbol ein- und ausblenden. Es wird wieder verdeckt und aus dem Speicher entfernt beim Verlassen der Ansicht, beim Sperren und wenn die App in den Hintergrund geht. | MUSS |
-| UI-03 | Einstellungen: Quelle (UI-08), Sync-Status mit "Jetzt synchronisieren" (SY-07, SY-08), Fingerabdruck an/aus, Frist für das Master-Passwort (EN-05), Zeit bis zur automatischen Sperre (SE-02) | MUSS |
+| UI-03 | Einstellungen: Quelle (UI-08), Sync-Status mit "Jetzt synchronisieren" (SY-07, SY-08), Fingerabdruck an/aus, Frist für das Master-Passwort (EN-05), Zeit bis zur automatischen Sperre (SE-02), Vorschlag als Liste unter dem Feld (AF-12) | MUSS |
 | UI-04 | Hell/Dunkel nach Systemeinstellung. Sprache nur Deutsch. | MUSS |
 | UI-05 | Eintrags-Icons aus der Datenbank anzeigen: eigene Icons (z. B. in KeePassXC heruntergeladene Favicons) direkt aus der KDBX, Standard-Icons (KeePass-Icon-Nummern) über eine eigene Zuordnung zu Material-Symbolen. Nichts wird aus dem Netz nachgeladen (SE-06). | MUSS |
 | UI-06 | Am Ende der Einrichtung zwei Hinweise mit je einem Button, der die passende Systemeinstellung öffnet: KeyPass Mobile als Autofill-Dienst wählen (AF-01) und Benachrichtigungen erlauben (ab Android 13 nötig für die Benachrichtigung aus SE-03). Beides ist auch später aus den Einstellungen erreichbar. | MUSS |
@@ -295,3 +296,11 @@ Datei auf dem Handy als Quelle (06.11.2026, Entscheidung des Projektinhabers im 
   - Der 4-Stunden-Job ohne Netz unter der Akku-Optimierung von One UI.
   - Wird die gespeicherte Berechtigung zuverlässig erkannt? Der URI-Text der gewählten Datei muss dem Eintrag in `persistedUriPermissions` entsprechen, auch nach einem Neustart des Handys und nachdem Syncthing die Datei ersetzt hat.
   - Anbieter ohne Änderungsdatum: Eine Änderung ohne Größenänderung würde nicht erkannt. Der interne Speicher und Downloads liefern beides; prüfen, welche Anbieter auf dem A55 tatsächlich vorkommen.
+
+Vorschlag als Liste unter dem Feld (27.11.2026, Entscheidung des Projektinhabers):
+
+- Anlass: Auf dem A55 erscheint der Vorschlag "KeyPass Mobile" in der Samsung-Tastatur nicht immer auf Anhieb (Rückmeldung des Projektinhabers; mit Samsung Pass war es ähnlich). Nutzer anderer Passwortmanager berichten dasselbe mit der Samsung-Tastatur.
+- Geprüft und verworfen: Eine eigene Schaltfläche in der Leiste der Samsung-Tastatur (Menü mit den drei Punkten). Dafür gibt es keine öffentliche Schnittstelle, die Einträge dort vergibt Samsung selbst.
+- Geprüft und verworfen: Autofill von Hand über langes Drücken auf das Feld anfordern. Brave auf dem A55 bietet den Menüpunkt "Automatisch ausfüllen" nicht an (Rückmeldung des Projektinhabers).
+- Entschieden: Als Versuch die Einstellung aus AF-12. Sie hilft nur, wenn die Tastatur den gelieferten Vorschlag nicht anzeigt. Fehlt der Vorschlag auch als Liste gelegentlich, fragt Android den Dienst in diesen Fällen gar nicht an, und es bleibt nur die eigene Tastatur (AF-10).
+- Stand: umgesetzt mit Version 0.5.0. Der Test auf dem A55 steht aus.

@@ -122,6 +122,7 @@ class KpmPlatformAdapter(
 
     override fun setIdleTimeout(v: IdleTimeout) = platform.setIdleTimeout(v)
 
+    override fun setAutofillAsList(v: Boolean) = platform.setAutofillAsList(v)
 
     override fun passwordDueAt(): Instant? = platform.passwordDueAt()
 

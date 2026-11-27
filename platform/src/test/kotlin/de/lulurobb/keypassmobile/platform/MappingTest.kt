@@ -209,6 +209,13 @@ class MappingTest {
     }
 
     @Test
+    fun `autofill as list is off without the key and survives a round trip`() {
+        assertFalse(PrefsSettingsRepository.read(oldPrefs()).autofillAsList)
+        assertFalse(roundTrip(KpmSettings()).autofillAsList)
+        assertTrue(roundTrip(KpmSettings(autofillAsList = true)).autofillAsList)
+    }
+
+    @Test
     fun `SMB source round trip`() {
         assertEquals(smb, roundTrip(KpmSettings(source = smb)).source)
     }

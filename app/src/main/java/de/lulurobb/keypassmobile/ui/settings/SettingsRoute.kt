@@ -38,6 +38,7 @@ fun SettingsRoute(
             onOpenNotificationSettings = onOpenNotificationSettings,
             onOpenAbout = onOpenAbout,
             onSourceAction = onSourceAction,
+            onAutofillAsListChange = model::onAutofillAsListChange,
             message = message,
             onMessageDismissed = messages::dismiss,
             onMessageAction = onMessageAction,

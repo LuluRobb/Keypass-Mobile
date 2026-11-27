@@ -263,6 +263,19 @@ class SettingsModelTest {
     }
 
     @Test
+    fun `the autofill list switch is off by default and follows the setter`() = runTest {
+        val model = model()
+        assertEquals(false, model.current().autofillAsList)
+
+        model.onAutofillAsListChange(true)
+        assertEquals(listOf("setAutofillAsList:true"), platform.calls)
+        assertEquals(true, model.current().autofillAsList)
+
+        model.onAutofillAsListChange(false)
+        assertEquals(false, model.current().autofillAsList)
+    }
+
+    @Test
     fun `unknown values are ignored`() = runTest {
         val model = model()
         model.onPasswordIntervalChange(5)

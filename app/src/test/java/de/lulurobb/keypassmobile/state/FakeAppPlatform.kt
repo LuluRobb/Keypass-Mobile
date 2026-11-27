@@ -194,6 +194,11 @@ class FakeAppPlatform(
         settingsFlow.value = settingsFlow.value.copy(idleTimeout = v)
     }
 
+    override fun setAutofillAsList(v: Boolean) {
+        calls += "setAutofillAsList:$v"
+        settingsFlow.value = settingsFlow.value.copy(autofillAsList = v)
+    }
+
     override fun passwordDueAt(): Instant? = dueAt
 
     override fun completeSetup() {

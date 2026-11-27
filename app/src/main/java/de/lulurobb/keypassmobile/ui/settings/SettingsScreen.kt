@@ -92,6 +92,8 @@ data class SettingsState(
     val autofillSelected: Boolean,
     val notificationsAllowed: Boolean,
     val versionName: String,
+    /** The suggestion appears as a list below the field instead of in the keyboard (AF-12). */
+    val autofillAsList: Boolean = false,
 ) {
     companion object {
         val PasswordIntervals = listOf(1, 3, 7, 14)
@@ -116,6 +118,8 @@ fun SettingsScreen(
     modifier: Modifier = Modifier,
     /** Fix button of the sync status for a source problem (UI-09). */
     onSourceAction: (SourceAction) -> Unit = {},
+    /** Switch "Vorschlag als Liste" (AF-12). */
+    onAutofillAsListChange: (Boolean) -> Unit = {},
     message: UiMessage? = null,
     onMessageDismissed: () -> Unit = {},
     onMessageAction: () -> Unit = {},
@@ -254,6 +258,20 @@ fun SettingsScreen(
                 ),
                 onClick = onOpenAutofillSettings,
                 trailing = { KpmIcon(KpmIcons.ChevronRight, null, tint = scheme.onSurfaceVariant) },
+            )
+            SettingsRow(
+                icon = KpmIcons.List,
+                title = stringResource(R.string.settings_autofill_as_list),
+                sublines = listOf(
+                    SettingsSubline(
+                        stringResource(
+                            if (state.autofillAsList) R.string.settings_autofill_as_list_on else R.string.settings_autofill_as_list_off,
+                        ),
+                    ),
+                ),
+                checked = state.autofillAsList,
+                onCheckedChange = onAutofillAsListChange,
+                trailing = { Switch(checked = state.autofillAsList, onCheckedChange = null) },
             )
             SettingsRow(
                 icon = KpmIcons.Notifications,

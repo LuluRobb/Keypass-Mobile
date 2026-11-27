@@ -49,6 +49,9 @@ object KpmIcons {
     @DrawableRes val Notifications = R.drawable.ic_notifications
     @DrawableRes val Keyboard = R.drawable.ic_keyboard
 
+    /** Switch "Vorschlag als Liste unter dem Feld" (AF-12). */
+    @DrawableRes val List = R.drawable.ic_list
+
     /** Trailing icon of a row that leaves the app for the browser. */
     @DrawableRes val OpenInNew = R.drawable.ic_open_in_new
 

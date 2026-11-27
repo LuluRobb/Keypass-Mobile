@@ -27,7 +27,8 @@ internal const val LOG_TAG = "KPM-Autofill"
  * Autofill service (AF-01). For every request from another app with visible
  * login fields it returns exactly one dataset "KeyPass Mobile" without values
  * (AF-02, AF-04): as a chip in the keyboard when the IME asks for inline
- * suggestions, otherwise as a dropdown row. The dataset requires
+ * suggestions, otherwise as a dropdown row. With the setting of AF-12 it is
+ * always the dropdown row ([KpmAutofill.showInKeyboard]). The dataset requires
  * authentication, so tapping it opens the picker activity of the app
  * ([KpmAutofill.PICKER_ACTIVITY_CLASS]), which returns the filled dataset.
  * Responses never carry SaveInfo, so Android never offers to save (AF-08).
@@ -82,7 +83,8 @@ class KpmAutofillService : AutofillService() {
             return null
         }
 
-        val inline = SuggestionViews.inlinePresentation(this, request)
+        // Without an inline presentation the system falls back to the dropdown below the field (AF-12).
+        val inline = if (showInKeyboard()) SuggestionViews.inlinePresentation(this, request) else null
         val presentations = Presentations.Builder()
             .setMenuPresentation(SuggestionViews.menuPresentation(this))
             .apply { if (inline != null) setInlinePresentation(inline) }
@@ -102,6 +104,14 @@ class KpmAutofillService : AutofillService() {
                 "password=${plan.passwordId != null} web=${plan.webDomain != null} inline=${inline != null}",
         )
         return FillResponse.Builder().addDataset(dataset).build()
+    }
+
+    /** The setting of AF-12; a missing or failing hook keeps the keyboard chip. */
+    private fun showInKeyboard(): Boolean = try {
+        KpmAutofill.showInKeyboard?.invoke() ?: true
+    } catch (e: RuntimeException) {
+        Log.w(LOG_TAG, "keyboard hook failed: ${e.javaClass.name}")
+        true
     }
 
     /** Debug only: one line per text field, structure only. */

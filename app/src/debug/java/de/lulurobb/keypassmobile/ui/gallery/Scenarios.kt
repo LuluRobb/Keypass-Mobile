@@ -601,6 +601,7 @@ private fun SettingsDemo(
         onOpenAutofillSettings = {},
         onOpenNotificationSettings = { state = state.copy(notificationsAllowed = true) },
         onOpenAbout = {},
+        onAutofillAsListChange = { state = state.copy(autofillAsList = it) },
         scrollState = scroll,
     )
 }

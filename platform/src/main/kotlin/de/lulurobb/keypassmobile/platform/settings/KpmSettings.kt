@@ -100,6 +100,11 @@ data class KpmSettings(
     val fingerprintEnabled: Boolean = false,
     val passwordInterval: PasswordInterval = PasswordInterval.DEFAULT,
     val idleTimeout: IdleTimeout = IdleTimeout.DEFAULT,
+    /**
+     * The autofill suggestion is offered as a list below the field instead of
+     * a chip in the keyboard (AF-12). Off by default.
+     */
+    val autofillAsList: Boolean = false,
     /** The first-run setup was finished (source chosen, unlocked once, system hints shown). */
     val setupCompleted: Boolean = false,
     /** Last time the master password was typed and opened the database (EN-05). */

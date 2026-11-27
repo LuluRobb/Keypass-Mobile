@@ -375,6 +375,11 @@ class KpmPlatform private constructor(context: Context) {
         settingsRepository.update { it.copy(idleTimeout = timeout) }
     }
 
+    /** AF-12; applies to the next autofill request. */
+    fun setAutofillAsList(asList: Boolean) {
+        settingsRepository.update { it.copy(autofillAsList = asList) }
+    }
+
     /** When the master password is due again (EN-05); null when the fingerprint is off or never stored. */
     fun passwordDueAt(): Instant? {
         val s = settings.value
